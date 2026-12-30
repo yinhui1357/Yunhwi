@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>윤휘가방 주문제작 · 도매 전용관</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="윤휘가방 주문제작 · 도매 전용관">
+<meta property="og:description" content="남성·여성 모든 가방·지갑·가죽 샘플 제작 및 찾는 물건 소싱 가능. 한 컬러당 50개부터 · 네이버 톡톡: 윤휘가방 · 카카오톡: @윤휘백">
+<meta property="og:image" content="https://yinhui1357.github.io/Yunhwi/hero-model.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600&family=Hahmlet:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+
+<style>
+  /*
+    Look exploration (own-look.md):
+    1) A leatherworker's dark walnut cutting bench with brass awls & stitched hide swatches
+    2) A tailored Parisian atelier showroom draped in deep oxblood/burgundy velvet with champagne gold trim
+    3) An archival sample binder of cream cotton pages stamped in foil
+    Chosen: #2 — Parisian Royal Burgundy Atelier Showroom (`#240a0f` ground, `#351018` raised panels,
+    `#eed6ab` champagne gold hairlines, `#fcf6ee` ivory reading text). Unique to YOONHWI's own
+    rebranded flagship & European model editorial lookbook.
+  */
+  :root {
+    --bg: #22090e;
+    --bg-deep: #170509;
+    --panel: #321017;
+    --panel-soft: #3d151e;
+    --line: rgba(232, 202, 148, 0.28);
+    --line-strong: rgba(232, 202, 148, 0.62);
+    --gold: #eed6ab;
+    --gold-dim: #c9ab78;
+    --ivory: #fcf6ee;
+    --muted: #dfd0be;
+    --accent-btn: #fcf6ee;
+    --accent-ink: #47141f;
+    --radius: 14px;
+    --font-display: "Hahmlet", "Bodoni Moda", Georgia, serif;
+    --font-brand: "Bodoni Moda", "Hahmlet", Georgia, serif;
+    --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ivory);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* Top subtle brand header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(28, 8, 12, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: calc(10px + env(safe-area-inset-top)) 0 10px;
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand-logo {
+    height: 28px;
+    width: auto;
+    display: block;
+  }
+  .mode-badge {
+    font-size: 12px;
+    color: var(--gold);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+
+  /* Hero section */
+  .hero {
+    position: relative;
+    margin-top: 16px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    background: #1a060a;
+    min-height: 360px;
+    display: flex;
+    align-items: flex-end;
+  }
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 78% 22%;
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(24, 6, 10, 0.14) 0%, rgba(24, 6, 10, 0.48) 50%, rgba(22, 6, 10, 0.95) 100%);
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    padding: 28px 22px 24px;
+    width: 100%;
+  }
+  .hero-rule {
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 0 12px;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(24px, 6vw, 38px);
+    line-height: 1.25;
+    margin: 0 0 10px;
+    color: var(--ivory);
+    word-break: keep-all;
+  }
+  .hero-sub {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 520px;
+    word-break: keep-all;
+  }
+  .moq-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: rgba(238, 214, 171, 0.16);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  /* Navigation tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 18px 0 0;
+  }
+  .tab-btn {
+    min-height: 48px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--muted);
+    border-radius: 12px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: background .15s, color .15s, border-color .15s, transform .1s;
+  }
+  .tab-btn:active { transform: scale(0.98); }
+  .tab-btn.active {
+    background: var(--accent-btn);
+    color: var(--accent-ink);
+    border-color: var(--accent-btn);
+  }
+  .tab-btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
+
+  .section {
+    margin-top: 22px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 18px;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-head h2 {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0;
+    color: var(--gold);
+  }
+  .section-note {
+    font-size: 12px;
+    color: var(--gold-dim);
+  }
+
+  /* Capabilities 4-grid */
+  .cap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .cap-item {
+    background: var(--bg-deep);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 13px;
+  }
+  .cap-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .cap-item h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ivory);
+  }
+  .cap-item p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+
+  /* MOQ highlight box */
+  .moq-box {
+    background: linear-gradient(135deg, #4b1722 0%, #2a0c12 100%);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+  }
+  .moq-big {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 5vw, 28px);
+    font-weight: 700;
+    color: var(--gold);
+    margin: 0 0 6px;
+  }
+  .moq-desc {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ivory);
+    word-break: keep-all;
+  }
+
+  /* 4-step process */
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    counter-reset: s;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    background: var(--bg-deep);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 13px 14px;
+  }
+  .step-num {
+    font-family: var(--font-brand);
+    font-size: 20px;
+    color: var(--gold);
+    line-height: 1.1;
+    padding-top: 2px;
+  }
+  .step h3 {
+    margin: 0 0 2px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ivory);
+  }
+  .step p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+
+  /* Interactive quote builder */
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .chip {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg-deep);
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .12s, color .12s, border-color .12s;
+  }
+  .chip.on {
+    background: var(--gold);
+    color: #2b0c12;
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    color: var(--gold-dim);
+    margin-bottom: 6px;
+  }
+  .stepper {
+    display: flex;
+    align-items: center;
+    background: var(--bg-deep);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .stepper button {
+    width: 44px;
+    height: 46px;
+    border: 0;
+    background: transparent;
+    color: var(--gold);
+    font-size: 20px;
+    cursor: pointer;
+  }
+  .stepper button:active { background: rgba(238, 214, 171, 0.14); }
+  .stepper span {
+    flex: 1;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ivory);
+  }
+  .quote-preview {
+    background: var(--bg-deep);
+    border: 1px dashed var(--line-strong);
+    border-radius: 10px;
+    padding: 13px 14px;
+    font-size: 13.5px;
+    color: var(--ivory);
+    white-space: pre-line;
+    margin-bottom: 12px;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .quote-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .quote-total strong {
+    font-size: 18px;
+    color: var(--gold);
+  }
+
+  /* Buttons & contact */
+  .btn-primary {
+    width: 100%;
+    min-height: 50px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--accent-btn);
+    color: var(--accent-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: transform .1s, opacity .15s;
+  }
+  .btn-primary:active { transform: scale(0.985); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .contact-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--bg-deep);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: var(--ivory);
+    text-decoration: none;
+    min-height: 56px;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    font-family: var(--font-sans);
+  }
+  .contact-card:active { background: var(--panel-soft); }
+  .contact-label { font-size: 12px; color: var(--gold-dim); display: block; }
+  .contact-val { font-size: 16px; font-weight: 700; color: var(--ivory); display: block; }
+  .contact-cta {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--gold);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 6px 12px;
+    white-space: nowrap;
+  }
+
+  /* Wholesale catalog tab */
+  .lock-card {
+    text-align: center;
+    padding: 28px 18px;
+  }
+  .lock-icon {
+    width: 34px;
+    height: 34px;
+    color: var(--gold);
+    margin: 0 auto 12px;
+    display: block;
+  }
+  .lock-card h3 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    margin: 0 0 8px;
+    color: var(--ivory);
+  }
+  .lock-card p {
+    margin: 0 auto 18px;
+    max-width: 440px;
+    font-size: 14px;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+  .hidden { display: none !important; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(16px);
+    background: var(--gold);
+    color: #260a10;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s, transform .18s;
+    z-index: 90;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  footer {
+    margin-top: 26px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--gold-dim);
+    padding: 16px 0 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Wide desktop layout (view-only web link on PC!) */
+  @media (min-width: 760px) {
+    .hero { min-height: 410px; align-items: center; }
+    .hero-scrim {
+      background: linear-gradient(90deg, rgba(24, 6, 10, 0.94) 0%, rgba(24, 6, 10, 0.72) 48%, rgba(24, 6, 10, 0.08) 100%);
+    }
+    .hero-inner { padding: 48px 46px; max-width: 600px; }
+    .cap-grid { grid-template-columns: repeat(3, 1fr); }
+    .steps { grid-template-columns: repeat(4, 1fr); }
+    .step { grid-template-columns: 1fr; gap: 6px; }
+    .contact-grid { grid-template-columns: repeat(3, 1fr); }
+    .contact-card { flex-direction: column; align-items: flex-start; justify-content: space-between; min-height: 112px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <img src="logo-gold.png" alt="YOONHWI" class="brand-logo">
+    <span class="mode-badge">주문제작 · 도매 전용관</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Hero -->
+  <section class="hero">
+    <img src="hero-model.jpg" alt="천연 소가죽 가방 주문제작 화보" class="hero-img">
+    <div class="hero-scrim"></div>
+    <div class="hero-inner">
+      <div class="hero-rule"></div>
+      <h1>가죽으로 만드는 모든 것,<br>윤휘가방 주문제작</h1>
+      <p class="hero-sub">
+        남성·여성 모든 가방·지갑·가죽 샘플 제작은 물론,<br>
+        <strong>찾으시는 가방·물건 사진만 보내주시면 동일 사양 제작·소싱까지 전부 가능</strong>합니다.
+      </p>
+      <div class="moq-pill">최소 주문 기준 · 한 컬러당 50개부터 가능</div>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <nav class="tabs" role="tablist" aria-label="안내 메뉴">
+    <button type="button" class="tab-btn active" id="tab-public" role="tab" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      주문제작 공개 안내
+    </button>
+    <button type="button" class="tab-btn" id="tab-catalog" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      도매 신상 카탈로그
+    </button>
+  </nav>
+
+  <!-- TAB 1: PUBLIC OEM/ODM NOTICE -->
+  <div id="panel-public">
+
+    <!-- Capabilities -->
+    <section class="section">
+      <div class="section-head">
+        <h2>제작 가능 품목</h2>
+        <span class="section-note">전 품목 맞춤 제작 · OEM / ODM</span>
+      </div>
+      <div class="cap-grid">
+        <div class="cap-item">
+          <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8z"/><path d="M8.5 8V6a3.5 3.5 0 0 1 7 0v2"/></svg>
+          <h3>남성·여성 모든 가방</h3>
+          <p>토트백, 크로스백, 숄더백, 미니백, 백팩, 서류가방, 클러치까지 전 종 제작</p>
+        </div>
+        <div class="cap-item">
+          <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12.5h5v2h-5a1 1 0 0 1 0-2z"/><path d="M3 9h14"/></svg>
+          <h3>지갑 제작</h3>
+          <p>장지갑, 반지갑, 카드지갑, 명함지갑, 동전지갑 등 소품 라인 맞춤 제작</p>
+        </div>
+        <div class="cap-item">
+          <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+          <h3>가죽 샘플 제작</h3>
+          <p>참고 사진·도안·실물 샘플 기반 시제품 제작, 원단·컬러·기리메 마감 확인</p>
+        </div>
+        <div class="cap-item">
+          <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <h3>모든 가죽 제품</h3>
+          <p>파우치, 스트랩, 키링, 벨트, 가죽 케이스 등 가죽으로 된 모든 제품 상담 가능</p>
+        </div>
+        <div class="cap-item">
+          <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+          <h3>찾는 물건 · 도매 소싱</h3>
+          <p>원하시는 모델·사진·링크만 보내 주시면 국내외 도매 수배·대체 제작까지 한 번에 진행</p>
+        </div>
+        <div class="cap-item">
+          <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5L12 20a2 2 0 0 1-2.8 0l-5.7-5.7A2 2 0 0 1 3 12.9V5a2 2 0 0 1 2-2h7.9a2 2 0 0 1 1.4.6l6.2 6.2a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>
+          <h3>브랜드 각인 · 납품</h3>
+          <p>상호 로고 불박·금속 장식 각인, 행택·더스트백 패키지 구성까지 원스톱 협의</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOQ Highlight -->
+    <section class="section" style="padding:14px;">
+      <div class="moq-box">
+        <p class="moq-big">주문 기준 · 한 컬러당 50개부터</p>
+        <p class="moq-desc">
+          단품·소량 개별 제작은 진행하지 않으며, <strong>동일 모델 한 컬러당 최소 50개</strong>부터 본생산 주문이 가능합니다.<br>
+          예) 1개 모델 · 2가지 컬러 제작 시 → 각 컬러 50개씩, 총 100개부터 진행
+        </p>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section">
+      <div class="section-head">
+        <h2>제작 진행 순서</h2>
+        <span class="section-note">상담부터 납품까지</span>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">01</span>
+          <div>
+            <h3>문의 · 자료 전달</h3>
+            <p>참고 사진, 대략 사이즈, 희망 가죽, 컬러 수, 수량을 보내 주세요.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <div>
+            <h3>가죽 · 부자재 확정</h3>
+            <p>소가죽 결·두께·색상과 지퍼·장식 부자재를 확인합니다.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <div>
+            <h3>샘플 검수 · 단가 안내</h3>
+            <p>샘플 확인 및 수정 사항 반영 후 최종 생산 단가·납기를 확정합니다.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">04</span>
+          <div>
+            <h3>본생산 · 출고</h3>
+            <p>한 컬러당 50개 이상 기준으로 꼼꼼히 마감·검수 후 출고합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive inquiry builder -->
+    <section class="section">
+      <div class="section-head">
+        <h2>주문제작 문의 문구 만들기</h2>
+        <span class="section-note">고르고 복사해서 바로 보내세요</span>
+      </div>
+
+      <div class="chip-row" id="item-chips" aria-label="제작 품목 선택">
+        <button type="button" class="chip on" data-item="여성 가방">여성 가방</button>
+        <button type="button" class="chip" data-item="남성 가방">남성 가방</button>
+        <button type="button" class="chip" data-item="지갑">지갑</button>
+        <button type="button" class="chip" data-item="가죽 샘플">가죽 샘플</button>
+        <button type="button" class="chip" data-item="기타 가죽 제품">기타 가죽 제품</button>
+        <button type="button" class="chip" data-item="찾는 물건 소싱·수배">찾는 물건 소싱·수배</button>
+      </div>
+
+      <div class="calc-grid">
+        <div class="field">
+          <label>희망 컬러 수</label>
+          <div class="stepper">
+            <button type="button" id="color-minus" aria-label="컬러 수 줄이기">−</button>
+            <span id="color-val">1컬러</span>
+            <button type="button" id="color-plus" aria-label="컬러 수 늘리기">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>컬러당 수량 (최소 50개)</label>
+          <div class="stepper">
+            <button type="button" id="qty-minus" aria-label="수량 줄이기">−</button>
+            <span id="qty-val">50개</span>
+            <button type="button" id="qty-plus" aria-label="수량 늘리기">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-total">
+        <span>예상 본생산 총 수량</span>
+        <strong id="total-qty">총 50개 (1컬러 × 50개)</strong>
+      </div>
+
+      <div class="quote-preview" id="quote-text"></div>
+      <button type="button" class="btn-primary" id="btn-copy-quote">
+        문의 문구 복사하기
+      </button>
+    </section>
+
+    <!-- Contact Channels ONLY (no official mall / open markets) -->
+    <section class="section">
+      <div class="section-head">
+        <h2>제작 · 도매 상담 채널</h2>
+        <span class="section-note">평일 10:00 ~ 17:00</span>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-card" href="https://talk.naver.com/profile/wcdopy" target="_blank" rel="noopener">
+          <div>
+            <span class="contact-label">네이버 톡톡</span>
+            <span class="contact-val">윤휘가방</span>
+          </div>
+          <span class="contact-cta">채팅 열기</span>
+        </a>
+        <button type="button" class="contact-card" id="btn-copy-kakao">
+          <div>
+            <span class="contact-label">카카오톡 채널</span>
+            <span class="contact-val">@윤휘백</span>
+          </div>
+          <span class="contact-cta">아이디 복사</span>
+        </button>
+        <a class="contact-card" href="tel:0327106286">
+          <div>
+            <span class="contact-label">전화 상담</span>
+            <span class="contact-val">032-710-6286</span>
+          </div>
+          <span class="contact-cta">전화 걸기</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 2: WHOLESALE CATALOG (ready for products) -->
+  <div id="panel-catalog" class="hidden">
+    <section class="section lock-card">
+      <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <h3>도매 신상 라인업 준비 중</h3>
+      <p>
+        도매용 신규 가방 사진과 모델 번호를 올려 주시면 이곳에 품목별 카탈로그와 50개 자동 합산 장바구니를 바로 채워 드립니다.<br>
+        <br>
+        주문제작·선발주 문의는 지금 바로 <strong>네이버 톡톡(윤휘가방)</strong> 또는 <strong>카카오톡(@윤휘백)</strong>으로 편하게 연락 주세요.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:460px;margin:0 auto;">
+        <a class="btn-primary" href="https://talk.naver.com/profile/wcdopy" target="_blank" rel="noopener" style="flex:1 1 200px;">
+          네이버 톡톡 문의하기
+        </a>
+        <button type="button" class="btn-primary" id="btn-copy-kakao-2" style="flex:1 1 200px;background:transparent;color:#eed6ab;border:1px solid #eed6ab;">
+          카카오톡 @윤휘백 복사
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    YOONHWI · 별이컴퍼니 &nbsp;|&nbsp; 네이버 톡톡: 윤휘가방 &nbsp;·&nbsp; 카카오톡: @윤휘백 &nbsp;·&nbsp; 032-710-6286
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  (function () {
+    var toastTimer = null;
+    function showToast(msg) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+    }
+
+    function copyText(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }).catch(function () { fallbackCopy(text, okMsg); });
+        return;
+      }
+      fallbackCopy(text, okMsg);
+    }
+    function fallbackCopy(text, okMsg) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        var ok = document.execCommand('copy');
+        showToast(ok ? okMsg : '위 문구를 길게 눌러 복사해 주세요');
+      } catch (e) {
+        showToast('위 문구를 길게 눌러 복사해 주세요');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Tabs (device-only view state in sessionStorage)
+    var tabPub = document.getElementById('tab-public');
+    var tabCat = document.getElementById('tab-catalog');
+    var panPub = document.getElementById('panel-public');
+    var panCat = document.getElementById('panel-catalog');
+
+    function setTab(which) {
+      var isCat = (which === 'catalog');
+      tabPub.classList.toggle('active', !isCat);
+      tabCat.classList.toggle('active', isCat);
+      tabPub.setAttribute('aria-selected', String(!isCat));
+      tabCat.setAttribute('aria-selected', String(isCat));
+      panPub.classList.toggle('hidden', isCat);
+      panCat.classList.toggle('hidden', !isCat);
+      try { sessionStorage.setItem('yh_b2b_tab', which); } catch (e) {}
+    }
+    tabPub.addEventListener('click', function () { setTab('public'); });
+    tabCat.addEventListener('click', function () { setTab('catalog'); });
+    try {
+      var savedTab = sessionStorage.getItem('yh_b2b_tab');
+      if (savedTab === 'catalog') setTab('catalog');
+    } catch (e) {}
+
+    // Inquiry builder
+    var selectedItem = '여성 가방';
+    var colors = 1;
+    var qty = 50;
+
+    function updateQuote() {
+      var total = colors * qty;
+      document.getElementById('color-val').textContent = colors + '컬러';
+      document.getElementById('qty-val').textContent = qty + '개';
+      document.getElementById('total-qty').textContent = '총 ' + total + '개 (' + colors + '컬러 × ' + qty + '개)';
+      document.getElementById('quote-text').textContent =
+        '[윤휘가방 주문제작 문의]\n' +
+        '· 제작 품목: ' + selectedItem + '\n' +
+        '· 희망 컬러 수: ' + colors + '컬러\n' +
+        '· 컬러당 수량: ' + qty + '개 (총 ' + total + '개)\n' +
+        '· 참고 사진/사이즈/희망 가죽: (여기에 적어 주세요)';
+    }
+
+    var chips = document.querySelectorAll('#item-chips .chip');
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        chips.forEach(function (x) { x.classList.remove('on'); });
+        c.classList.add('on');
+        selectedItem = c.getAttribute('data-item');
+        updateQuote();
+      });
+    });
+
+    document.getElementById('color-minus').addEventListener('click', function () {
+      if (colors > 1) { colors--; updateQuote(); }
+    });
+    document.getElementById('color-plus').addEventListener('click', function () {
+      if (colors < 20) { colors++; updateQuote(); }
+    });
+    document.getElementById('qty-minus').addEventListener('click', function () {
+      if (qty > 50) { qty -= 10; updateQuote(); }
+      else { showToast('한 컬러당 최소 50개부터 가능합니다'); }
+    });
+    document.getElementById('qty-plus').addEventListener('click', function () {
+      if (qty < 1000) { qty += 10; updateQuote(); }
+    });
+
+    document.getElementById('btn-copy-quote').addEventListener('click', function () {
+      copyText(document.getElementById('quote-text').textContent, '문의 문구가 복사됐어요!');
+    });
+    document.getElementById('btn-copy-kakao').addEventListener('click', function () {
+      copyText('@윤휘백', '카카오톡 @윤휘백 복사됐어요!');
+    });
+    var bk2 = document.getElementById('btn-copy-kakao-2');
+    if (bk2) bk2.addEventListener('click', function () { copyText('@윤휘백', '카카오톡 @윤휘백 복사됐어요!'); });
+
+    updateQuote();
+  })();
+</script>
+</body>
+</html>
